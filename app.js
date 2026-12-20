@@ -545,6 +545,7 @@
     const el = document.getElementById("featuredTours");
     if (!el) return;
     el.innerHTML = TOURS.slice(0, 3).map(tourCardHTML).join("");
+    initScrollReveal();
   }
 
   function renderToursCatalog(filter) {
@@ -554,6 +555,7 @@
     const list = (!filter || filter === "Todos") ? TOURS : TOURS.filter(function (t) { return t.category === filter; });
     el.innerHTML = list.map(tourCardHTML).join("");
     if (count) count.textContent = list.length + (list.length === 1 ? " tour" : " tours");
+    initScrollReveal();
   }
 
   function escapeHTML(value) {
@@ -566,6 +568,66 @@
         "'": "&#39;"
       }[character];
     });
+  }
+
+  let scrollRevealObserver = null;
+
+  function initScrollReveal() {
+    const revealTargets = document.querySelectorAll(
+      ".section, .view-banner, .trustbar__item, .tour-card, .experience-card, " +
+      ".review-card, .split, .contact-grid, .blog-card, .team-card, .value-card"
+    );
+    if (!revealTargets.length) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      revealTargets.forEach(function (element) {
+        element.classList.add("reveal-on-scroll", "is-revealed");
+      });
+      return;
+    }
+
+    if (!scrollRevealObserver) {
+      scrollRevealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          scrollRevealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -36px" });
+    }
+
+    revealTargets.forEach(function (element, index) {
+      if (element.classList.contains("reveal-on-scroll")) return;
+      element.classList.add("reveal-on-scroll");
+      element.style.setProperty("--reveal-delay", Math.min(index % 6, 5) * 55 + "ms");
+      scrollRevealObserver.observe(element);
+    });
+  }
+
+  function initScrollChrome() {
+    const header = document.querySelector(".topnav");
+    const progressBar = document.getElementById("scrollProgressBar");
+    if (!header || !progressBar) return;
+
+    let ticking = false;
+    function updateScrollChrome() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollable) * 100)) : 0;
+      header.classList.toggle("is-compact", scrollTop > 24);
+      progressBar.style.width = progress + "%";
+      ticking = false;
+    }
+
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateScrollChrome);
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    updateScrollChrome();
   }
 
   function renderReviews() {
@@ -600,6 +662,7 @@
           <span class="review-card__source">${escapeHTML(r.source || "Reseña de Google")}</span>
         </article>`;
     }).join("");
+    initScrollReveal();
 
     const dots = document.getElementById("reviewDots");
     if (dots) {
@@ -825,6 +888,12 @@
     const feeNote = t.feeNote
       ? `<aside class="tour-detail-note" role="note"><strong>A tener en cuenta</strong><p>${escapeHTML(t.feeNote)}</p></aside>`
       : "";
+    const adventureTip = /aventura|adrenalina/i.test(t.category)
+      ? "Lleva ropa cómoda, protección solar y sigue siempre las indicaciones del guía."
+      : "Lleva protección solar, agua y una capa ligera para disfrutar el recorrido con comodidad.";
+    const planningTip = t.priceFrom == null
+      ? "La tarifa y la disponibilidad se confirman directamente con la agencia."
+      : "La tarifa publicada es referencial por persona; confirma tasas, entradas y horarios antes de reservar.";
 
     container.innerHTML = `
       <div class="mt-16">
@@ -842,6 +911,15 @@
           <h2 class="h-section mt-24">Descubre esta experiencia</h2>
           <p class="text-body mt-8">${t.description}</p>
           ${experienceHighlight}
+          <details class="didactic-details mt-24">
+            <summary>Guía rápida: qué esperar de este tour</summary>
+            <div class="didactic-details__grid">
+              <div><strong>Duración</strong><span>${escapeHTML(t.duration)}</span></div>
+              <div><strong>Salida</strong><span>${escapeHTML(t.schedule)}</span></div>
+              <div><strong>Recomendación</strong><span>${adventureTip}</span></div>
+              <div><strong>Antes de reservar</strong><span>${planningTip}</span></div>
+            </div>
+          </details>
 
           <h2 class="h-section mt-24">Itinerario</h2>
           <div class="itinerary">
@@ -915,7 +993,7 @@
     if (el) {
       el.innerHTML = selected.length
         ? selected.map(function (tour) {
-          return `<li class="booking-tour">
+          return `<li class="booking-tour is-entering">
             <div class="booking-tour__details">
               <strong>${escapeHTML(tour.name)}</strong>
               <span>${escapeHTML(tour.duration)} · ${escapeHTML(publishedPrice(tour))}</span>
@@ -1206,6 +1284,38 @@
     }
   }
 
+  function flashMicroInteraction(element, className, duration) {
+    if (!element) return;
+    element.classList.remove(className);
+    void element.offsetWidth;
+    element.classList.add(className);
+    window.setTimeout(function () { element.classList.remove(className); }, duration || 450);
+  }
+
+  function updateFormControlState(input) {
+    if (!input) return;
+    if (input.type === "checkbox") {
+      const option = input.closest(".consent-option");
+      if (option) option.classList.toggle("is-checked", input.checked);
+      return;
+    }
+    const hasValue = input.value.trim() !== "";
+    input.classList.toggle("is-valid", hasValue && input.checkValidity());
+  }
+
+  function initFormMicroInteractions() {
+    document.querySelectorAll(".field input, .field select, .field textarea, .consent-option input").forEach(function (input) {
+      updateFormControlState(input);
+      ["input", "change", "blur"].forEach(function (eventName) {
+        input.addEventListener(eventName, function () { updateFormControlState(input); });
+      });
+    });
+  }
+
+  function pulseBookingSummary() {
+    flashMicroInteraction(document.querySelector("#view-reserva .summary-card"), "is-updated", 450);
+  }
+
   function isValidContactPhone(value) {
     const digits = value.replace(/\D/g, "");
     return /^\+?[\d\s().-]+$/.test(value.trim()) && digits.length >= 9 && digits.length <= 15;
@@ -1256,6 +1366,7 @@
       clearSelectionError();
       renderTourChecklist();
       updateBookingSummary();
+      pulseBookingSummary();
       updateStepperFromForm();
       const nextRemoveButton = tourList.querySelector("[data-remove-tour]");
       if (nextRemoveButton) nextRemoveButton.focus();
@@ -1284,6 +1395,7 @@
         addTourConfirm.disabled = true;
         renderTourChecklist();
         updateBookingSummary();
+        pulseBookingSummary();
         updateStepperFromForm();
         const addedTourRemoveButton = tourList && tourList.querySelector('[data-remove-tour="' + tour.id + '"]');
         if (addedTourRemoveButton) addedTourRemoveButton.focus();
@@ -1306,6 +1418,7 @@
         bookingState.adults = Math.max(1, parseInt(adultosInput.value || "1", 10));
         resetDemoCheckout();
         updateBookingSummary();
+        pulseBookingSummary();
         updateStepperFromForm();
       });
     }
@@ -1315,6 +1428,7 @@
         bookingState.children = Math.max(0, parseInt(ninosInput.value || "0", 10));
         resetDemoCheckout();
         updateBookingSummary();
+        pulseBookingSummary();
         updateStepperFromForm();
       });
     }
@@ -1344,6 +1458,7 @@
           opt.classList.add("is-selected");
           opt.querySelector("input[type=radio]").checked = true;
           bookingState.payment = opt.dataset.pay;
+          flashMicroInteraction(opt, "is-selected", 450);
           resetDemoCheckout();
           updateWhatsappReservaLink();
         });
@@ -1516,6 +1631,11 @@
     preparePaymentDemoModal();
     if (whatsappModal) whatsappModal.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildReservationMessage());
     if (modal) {
+      const confirmButton = document.getElementById("btnConfirmarReserva");
+      if (confirmButton) {
+        confirmButton.classList.add("is-success");
+        window.setTimeout(function () { confirmButton.classList.remove("is-success"); }, 700);
+      }
       modalReturnFocus = document.activeElement;
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
@@ -1643,6 +1763,8 @@
       if (marketingConsent && marketingConsent.checked) {
         msg += `\n${localizedText("También autorizo recibir promociones por WhatsApp.", "I also agree to receive promotions on WhatsApp.", "WhatsApppi musuq willaykunata chaskiyta munani.")}`;
       }
+      btn.classList.add("is-loading");
+      window.setTimeout(function () { btn.classList.remove("is-loading"); }, 700);
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
   }
@@ -1872,11 +1994,14 @@
     initBookingForm();
     initModal();
     initContactForm();
+    initFormMicroInteractions();
     initPrivacyNoticeLinks();
     initHeroCarousel();
     initHeroSearch();
     initNavToggle();
     initBackToTours();
+    initScrollReveal();
+    initScrollChrome();
 
     window.addEventListener("hashchange", handleRoute);
     document.addEventListener("site-language-change", refreshLocalizedDynamicContent);

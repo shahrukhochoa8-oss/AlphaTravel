@@ -248,6 +248,18 @@ textarea {
 
 .btn-gold:hover {
   background: var(--color-gold-hover);
+  box-shadow: 0 8px 18px rgba(154, 103, 0, .18);
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.filter-pill:focus-visible,
+.fab-whatsapp:focus-visible,
+.navlinks a:focus-visible,
+.tour-card a:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
 }
 
 .btn-outline {
@@ -258,6 +270,8 @@ textarea {
 
 .btn-outline:hover {
   background: var(--color-cloud);
+  border-color: var(--color-gold-text);
+  transform: translateY(-1px);
 }
 
 .btn-outline-white {
@@ -277,6 +291,8 @@ textarea {
 
 .btn-whatsapp:hover {
   background: var(--color-whatsapp-dark);
+  box-shadow: 0 8px 18px rgba(29, 168, 81, .2);
+  transform: translateY(-1px);
 }
 
 .btn-block {
@@ -306,6 +322,8 @@ textarea {
 
 .icon-btn:hover {
   background: var(--color-cloud);
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
 }
 
 /* ---------- 5. NAV ---------- */
@@ -315,6 +333,7 @@ textarea {
   z-index: 50;
   background: var(--color-white);
   border-bottom: 1px solid var(--color-divider);
+  transition: box-shadow .25s ease, background-color .25s ease;
 }
 
 .topnav__row {
@@ -323,6 +342,7 @@ textarea {
   justify-content: space-between;
   gap: var(--sp-24);
   padding: var(--sp-12) 0;
+  transition: padding .25s ease;
 }
 
 .brand {
@@ -341,6 +361,7 @@ textarea {
   background: #151C24;
   object-fit: contain;
   flex-shrink: 0;
+  transition: width .25s ease, height .25s ease;
 }
 
 .brand__text {
@@ -353,6 +374,7 @@ textarea {
   font-weight: 600;
   color: var(--color-graphite);
   font-size: 12px;
+  transition: font-size .25s ease, opacity .25s ease;
 }
 
 .navlinks {
@@ -724,13 +746,19 @@ textarea {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform .15s ease, border-color .15s ease;
+  box-shadow: 0 2px 0 rgba(17, 17, 17, .03);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
 @media (hover:hover) {
   .tour-card:hover {
     transform: translateY(-3px);
-      border-color: var(--color-gold);
+    border-color: var(--color-gold);
+    box-shadow: 0 14px 28px rgba(17, 17, 17, .12);
+  }
+
+  .tour-card:hover .tour-card__heading a {
+    color: var(--color-gold-text);
   }
 }
 
@@ -856,6 +884,15 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: var(--sp-8);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+@media (hover:hover) {
+  .experience-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-gold);
+    box-shadow: 0 10px 22px rgba(17, 17, 17, .08);
+  }
 }
 
 .experience-card__icon {
@@ -993,6 +1030,372 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .review-card.is-active {
+    animation: none;
+  }
+}
+
+/* ---------- 28. REVEAL AL HACER SCROLL ---------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .tour-card.reveal-on-scroll.is-revealed:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- 29. HEADER COMPACTO + PROGRESO ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--color-gold);
+  box-shadow: 0 0 8px rgba(245, 184, 46, .55);
+  transform-origin: left center;
+}
+
+.topnav.is-compact {
+  box-shadow: 0 8px 22px rgba(17, 17, 17, .1);
+  background: rgba(17, 17, 17, .98);
+}
+
+.topnav.is-compact .topnav__row {
+  padding-top: var(--sp-8);
+  padding-bottom: var(--sp-8);
+}
+
+.topnav.is-compact .brand__mark {
+  width: 32px;
+  height: 32px;
+}
+
+.topnav.is-compact .brand {
+  font-size: 16px;
+}
+
+.topnav.is-compact .brand__text small {
+  font-size: 10px;
+  opacity: .8;
+}
+
+@media (max-width: 860px) {
+  .topnav.is-compact .navlinks {
+    top: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topnav,
+  .topnav__row,
+  .brand__mark,
+  .brand__text small {
+    transition: none;
+  }
+}
+
+/* ---------- 31. AJUSTES FINALES MÓVIL ---------- */
+@media (max-width: 540px) {
+  .summary-card {
+    position: static;
+  }
+
+  .booking-tour {
+    align-items: flex-start;
+    padding: var(--sp-12);
+  }
+
+  .booking-tour__remove {
+    flex-shrink: 0;
+  }
+
+  .tour-card__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .pay-option {
+    gap: var(--sp-12);
+    padding: var(--sp-12);
+  }
+
+  .btn-block,
+  .tour-card__actions .btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+
+  .trustbar__icon[data-tooltip]::before,
+  .trustbar__icon[data-tooltip]::after {
+    transition: none;
+  }
+}
+
+/* ---------- 30. MICROINTERACCIONES DE FORMULARIOS ---------- */
+.field input,
+.field select,
+.field textarea,
+.consent-option input,
+.pay-option,
+.booking-tour,
+.summary-card {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+.field input:not([type="checkbox"]):focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(245, 184, 46, .18);
+}
+
+.field input.is-valid,
+.field select.is-valid {
+  border-color: #2e8b57;
+  box-shadow: 0 0 0 3px rgba(46, 139, 87, .12);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] {
+  animation: fieldShake .28s ease;
+}
+
+.consent-option.is-checked {
+  color: #216e45;
+}
+
+.pay-option.is-selected {
+  box-shadow: 0 0 0 3px rgba(245, 184, 46, .16);
+  transform: translateY(-1px);
+}
+
+.booking-tour.is-entering,
+.booking-tour.is-removing {
+  animation: bookingRowIn .28s ease both;
+}
+
+.summary-card.is-updated {
+  animation: summaryPulse .38s ease;
+}
+
+.btn.is-loading {
+  position: relative;
+  pointer-events: none;
+  color: transparent !important;
+}
+
+.btn.is-success {
+  background: #2e8b57;
+  border-color: #2e8b57;
+  color: #fff;
+}
+
+/* Tooltips accesibles para indicadores de confianza. */
+.trustbar__icon[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+
+.trustbar__icon[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.trustbar__icon[data-tooltip]::before {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  border: 5px solid transparent;
+  border-top-color: var(--color-ink);
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+@media (hover: hover) {
+  .trustbar__icon[data-tooltip]:hover::before,
+  .trustbar__icon[data-tooltip]:hover::after,
+  .trustbar__icon[data-tooltip]:focus-visible::before,
+  .trustbar__icon[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Guía didáctica desplegable en el detalle de cada tour. */
+.didactic-details {
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-card);
+  padding: var(--sp-16);
+  background: var(--color-gold-soft);
+}
+
+.didactic-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--color-ink);
+  list-style: none;
+}
+
+.didactic-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.didactic-details summary::after {
+  content: "+";
+  color: var(--color-gold-text);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.didactic-details[open] summary::after {
+  content: "–";
+}
+
+.didactic-details__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-12);
+  margin-top: var(--sp-16);
+}
+
+.didactic-details__grid > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.didactic-details__grid strong {
+  font-size: 13px;
+}
+
+.didactic-details__grid span {
+  color: var(--color-graphite);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .trustbar__icon[data-tooltip]::after {
+    left: 0;
+    max-width: min(220px, calc(100vw - 48px));
+    transform: translate(0, 4px);
+  }
+
+  .trustbar__icon[data-tooltip]::before {
+    left: 10px;
+    transform: translate(0, 4px);
+  }
+
+  .trustbar__icon[data-tooltip]:hover::before,
+  .trustbar__icon[data-tooltip]:hover::after,
+  .trustbar__icon[data-tooltip]:focus-visible::before,
+  .trustbar__icon[data-tooltip]:focus-visible::after {
+    transform: translate(0, 0);
+  }
+
+  .didactic-details__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  color: var(--color-ink);
+  animation: buttonSpin .65s linear infinite;
+}
+
+@keyframes fieldShake {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes bookingRowIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes summaryPulse {
+  50% { box-shadow: 0 0 0 4px rgba(245, 184, 46, .16); }
+}
+
+@keyframes buttonSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field input[aria-invalid="true"],
+  .booking-tour.is-entering,
+  .booking-tour.is-removing,
+  .summary-card.is-updated,
+  .btn.is-loading::after {
     animation: none;
   }
 }
@@ -1302,6 +1705,16 @@ textarea {
 .filter-pill.is-active {
   background: var(--color-gold);
   border-color: var(--color-gold);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold-soft);
+}
+
+.filter-pill.is-active:hover {
+  background: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
 }
 
 .filterbar__count {
@@ -2827,4 +3240,66 @@ body.has-inline-whatsapp .fab-whatsapp {
   margin-top:var(--sp-8);
 }
 .tour-card__actions .btn{ width:100%; }
+
+/* ---------- 27. CATÁLOGO + FAB SAFE AREA ---------- */
+/* El FAB sigue fijo, pero el catálogo reserva su zona visual en móvil/tablet. */
+@media (max-width: 980px) {
+  #view-tours .tour-grid {
+    padding-bottom: 96px;
+  }
+
+  #view-tours .tour-card__body {
+    padding-bottom: 72px;
+  }
+
+  #view-tours .tour-card__image-note {
+    left: var(--sp-12);
+    right: auto;
+  }
+
+  body:has(#view-tours.is-active) .fab-whatsapp {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 640px) {
+  #view-tours .tour-grid {
+    padding-bottom: 88px;
+  }
+
+  #view-tours .tour-card__body {
+    padding-bottom: 64px;
+  }
+
+  body:has(#view-tours.is-active) .fab-whatsapp {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Estados hover/focus consistentes para los elementos interactivos principales. */
+@media (hover: hover) {
+  .btn,
+  .icon-btn,
+  .filter-pill,
+  .fab-whatsapp {
+    transition: transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .fab-whatsapp:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .icon-btn,
+  .filter-pill,
+  .fab-whatsapp,
+  .tour-card,
+  .tour-card__media img,
+  .experience-card {
+    transition: none;
+  }
+}
 
