@@ -14,7 +14,30 @@
   <meta property="og:image" content="img/hero-ballestas.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="lion-mark.png">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=24">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Alpha Travel Paracas",
+    "description": "Agencia de turismo receptivo en El Chaco, Paracas, especializada en experiencias seguras, personalizadas y guiadas localmente.",
+    "telephone": "+51 962 373 105",
+    "email": "reservas@alphatravelparacas.pe",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Alberto Tataje, Mz D Lt 6, El Chaco",
+      "addressLocality": "Paracas",
+      "addressRegion": "Ica",
+      "addressCountry": "PE"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -13.8312918,
+      "longitude": -76.2467733
+    },
+    "areaServed": ["Paracas", "Ica", "Perú"]
+  }
+  </script>
 </head>
 
 <body>
@@ -70,6 +93,7 @@
             <p class="hero__subtitle">Tours diarios a Islas Ballestas, la Reserva Nacional de Paracas, Huacachina y más.
               Consulta los horarios disponibles para cada experiencia.</p>
 
+            <p class="hero__local-note">Atención personalizada · guías locales · itinerarios a tu medida</p>
             <form class="searchbar" id="heroSearchForm">
               <div class="searchbar__field">
                 <label for="hs-tour">Tour</label>
@@ -130,6 +154,19 @@
             <div><strong>Permiso vigente</strong><span>Capitanía de Puerto de Pisco</span></div>
           </div>
         </div>
+
+        <section class="local-promise" aria-label="La forma de viajar con Alpha Travel">
+          <div>
+            <span class="eyebrow">LA FORMA ALPHA TRAVEL</span>
+            <h2 class="h-section">Tu viaje empieza con orientación local</h2>
+            <p class="text-muted">Te ayudamos a elegir el ritmo, combinar experiencias y entender qué incluye cada salida antes de reservar.</p>
+          </div>
+          <div class="local-promise__points">
+            <span><strong>01</strong> Atención personalizada</span>
+            <span><strong>02</strong> Guías locales expertos</span>
+            <span><strong>03</strong> Cultura y fauna con respeto</span>
+          </div>
+        </section>
 
         <section class="section">
           <div class="section__head">
@@ -766,6 +803,7 @@
         <a href="https://www.flickr.com/photos/79721788@N00/19236382039" target="_blank" rel="noopener noreferrer">dunas · D-Stanley</a>,
         <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.
       </p>
+      <p class="footer__template-note">Prototipo de presentación: textos, tarifas y fotografías son referenciales y se ajustarán con la información final de Alpha Travel.</p>
       <div class="footer__bottom">
         <span>© 2026 Alpha Travel Paracas. Agencia registrada en DIRCETUR Ica.</span>
         <span>El Chaco, Paracas, Ica, Perú</span>
@@ -804,7 +842,7 @@
   </div>
 
   <script src="i18n.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 
 </html>

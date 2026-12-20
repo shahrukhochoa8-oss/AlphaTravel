@@ -506,7 +506,7 @@
   }
 
   function publishedPrice(t) {
-    return t.priceFrom == null ? "Consultar precio" : "Desde " + localizedMoney(t.priceFrom, t.priceCurrency);
+    return t.priceFrom == null ? "Solicitar tarifa actual" : "Desde " + localizedMoney(t.priceFrom, t.priceCurrency);
   }
 
   function findTour(id) {
@@ -530,7 +530,10 @@
             <a href="#tour/${t.id}" data-link><h3 class="h-card" style="font-size:18px;">${t.name}</h3></a>
             <span class="tour-card__duration">${t.duration}</span>
           </div>
-          <span class="tour-card__meta">${t.category}</span>
+          <div class="tour-card__signals">
+            <span class="tour-card__meta">${t.category}</span>
+          </div>
+          <span class="tour-card__schedule">Horario informado: ${t.schedule}</span>
           <p class="text-muted" style="font-size:14px;">${t.short}</p>
           <div class="tour-card__price"><strong>${publishedPrice(t)}</strong></div>
           <div class="tour-card__actions">
@@ -574,7 +577,7 @@
 
   function initScrollReveal() {
     const revealTargets = document.querySelectorAll(
-      ".section, .view-banner, .trustbar__item, .tour-card, .experience-card, " +
+      ".section, .local-promise, .view-banner, .trustbar__item, .tour-card, .experience-card, " +
       ".review-card, .split, .contact-grid, .blog-card, .team-card, .value-card"
     );
     if (!revealTargets.length) return;
@@ -865,7 +868,7 @@
     const ctSel = document.getElementById("ct-asunto");
     const opts = TOURS.map(function (t) { return `<option value="${t.id}">${t.name}</option>`; }).join("");
     if (heroSel) heroSel.innerHTML = opts;
-    if (ctSel) ctSel.innerHTML = opts;
+    if (ctSel) ctSel.innerHTML = opts + '<option value="itinerario-personalizado">Itinerario personalizado</option>';
   }
 
   /* ---------------------------------------------------------
@@ -880,8 +883,8 @@
     const priceBlock = t.priceFrom != null
       ? `<div class="price-card__total"><span class="price-card__label">Tarifa desde · por persona</span><span class="price-card__amount">${localizedMoney(t.priceFrom, t.priceCurrency)}</span></div>
          <p class="text-muted mt-8" style="font-size:13px;">El precio final, tasas y disponibilidad se confirman al coordinar la reserva.</p>`
-      : `<div class="price-card__row"><span>Precio</span><strong>Consultar</strong></div>
-         <p class="text-muted" style="font-size:13px;">No encontramos una tarifa individual publicada para este tour. Confírmala por WhatsApp.</p>`;
+      : `<div class="price-card__row"><span>Tarifa actual</span><strong>Solicitar</strong></div>
+         <p class="text-muted" style="font-size:13px;">Solicita la tarifa y disponibilidad actual por WhatsApp antes de reservar.</p>`;
     const experienceHighlight = t.experienceHighlight
       ? `<aside class="tour-highlight" role="note"><strong>Un detalle para descubrir</strong><p>${escapeHTML(t.experienceHighlight)}</p></aside>`
       : "";
@@ -920,6 +923,11 @@
               <div><strong>Antes de reservar</strong><span>${planningTip}</span></div>
             </div>
           </details>
+          <aside class="custom-itinerary-note mt-16" role="note">
+            <strong>¿Quieres combinar experiencias?</strong>
+            <p>Cuéntanos tu presupuesto, ritmo y fecha. Podemos orientarte para armar un itinerario personalizado por Paracas e Ica.</p>
+            <a href="#contacto" data-link class="text-link">Hablar con Alpha Travel →</a>
+          </aside>
 
           <h2 class="h-section mt-24">Itinerario</h2>
           <div class="itinerary">
@@ -948,7 +956,7 @@
           <h3 class="h-section">Precio y reserva</h3>
           <div class="mt-16">${priceBlock}${feeNote}</div>
           <button class="btn btn-gold btn-block mt-16" data-reservar="${t.id}">Reservar este tour</button>
-          <a class="btn btn-whatsapp btn-block mt-8" target="_blank" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, quiero más información sobre el tour " + t.name)}">Consultar por WhatsApp</a>
+          <a class="btn btn-whatsapp btn-block mt-8" target="_blank" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, quiero solicitar la tarifa y disponibilidad del tour " + t.name)}">Solicitar tarifa por WhatsApp</a>
         </div>
       </div>`;
 

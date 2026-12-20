@@ -1034,6 +1034,160 @@ textarea {
   }
 }
 
+/* ---------- 32. IDENTIDAD LOCAL Y CONTEXTO DE EXPERIENCIA ---------- */
+:root {
+  --color-paracas-sea: #164e5b;
+  --color-paracas-clay: #a65d42;
+  --color-paracas-sand: #f4ead8;
+}
+
+.hero__local-note {
+  display: inline-flex;
+  margin: 0 0 var(--sp-16);
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 17, .26);
+  color: rgba(255, 255, 255, .9);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.local-promise {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  gap: var(--sp-32);
+  align-items: center;
+  margin: var(--sp-32) 0 0;
+  padding: var(--sp-24);
+  border: 1px solid #eadcc5;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--color-paracas-sand), #fff 72%);
+}
+
+.local-promise::after {
+  content: "";
+  position: absolute;
+  inset: -40% -8% auto auto;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(14, 63, 82, .12);
+  border-radius: 48% 52% 62% 38%;
+  transform: rotate(-18deg);
+  box-shadow: 0 0 0 18px rgba(14, 63, 82, .035), 0 0 0 36px rgba(14, 63, 82, .025);
+  pointer-events: none;
+}
+
+.local-promise > * {
+  position: relative;
+  z-index: 1;
+}
+
+.local-promise h2 {
+  margin-top: var(--sp-8);
+}
+
+.local-promise__points {
+  display: grid;
+  gap: var(--sp-12);
+}
+
+.local-promise__points span {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  color: var(--color-paracas-sea);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.local-promise__points strong {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-paracas-sea);
+  color: #fff;
+  font-size: 11px;
+}
+
+.tour-card__signals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8);
+}
+
+.tour-card__schedule {
+  display: block;
+  margin-top: var(--sp-8);
+  color: var(--color-graphite);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+#featuredTours .tour-card:first-child {
+  position: relative;
+  border-color: #d9d9d9;
+  background: #fff;
+  box-shadow: none;
+  border-radius: var(--radius-card);
+  border-left: 1px solid #d9d9d9;
+}
+
+#featuredTours .tour-card:first-child::before {
+  content: none;
+  display: none;
+}
+
+.custom-itinerary-note {
+  padding: var(--sp-16);
+  border-left: 3px solid var(--color-paracas-clay);
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  background: #fff7f2;
+}
+
+.custom-itinerary-note strong {
+  color: var(--color-paracas-clay);
+}
+
+.custom-itinerary-note p {
+  margin-top: var(--sp-4);
+  color: var(--color-graphite);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: var(--sp-8);
+  color: var(--color-gold-text);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .local-promise {
+    grid-template-columns: 1fr;
+    gap: var(--sp-20);
+  }
+}
+
+@media (max-width: 540px) {
+  .hero__local-note {
+    font-size: 12px;
+  }
+
+  .tour-card__signals {
+    align-items: flex-start;
+  }
+
+}
+
 /* ---------- 28. REVEAL AL HACER SCROLL ---------- */
 .reveal-on-scroll {
   opacity: 0;
@@ -2864,6 +3018,14 @@ details.policy p {
   color: #969ca5;
 }
 
+.footer__template-note {
+  max-width: 760px;
+  margin-top: var(--sp-12);
+  color: #b8bec7;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
 .footer__legal-note {
   margin-top: var(--sp-12);
   font-size: 12px;
@@ -3035,78 +3197,6 @@ body.has-inline-whatsapp .fab-whatsapp {
 
   .experience-card:hover {
     border-color: var(--color-gold);
-  }
-}
-
-
-/* ---------- 24. REDESIGN POLISH ---------- */
-.h-app {
-  letter-spacing: -0.02em;
-}
-
-.h-card {
-  letter-spacing: -0.015em;
-}
-
-.h-section {
-  letter-spacing: -0.01em;
-}
-
-.hero__title {
-  letter-spacing: -0.02em;
-}
-
-.hero__scrim {
-  background: linear-gradient(180deg, rgba(17, 17, 17, .22) 0%, rgba(17, 17, 17, .14) 38%, rgba(17, 17, 17, .84) 100%);
-}
-
-.searchbar {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
-}
-
-.section--dark {
-  background: #111111;
-  color: var(--color-white);
-  border-radius: var(--radius-card);
-}
-
-.section--dark .h-section {
-  color: var(--color-white);
-}
-
-.section--dark .split__list li::before {
-  background: rgba(245, 184, 46, .16);
-  color: var(--color-gold);
-}
-
-.tour-card__media img {
-  transition: transform .3s ease;
-}
-
-.experience-card {
-  transition: border-color .15s ease;
-}
-
-@media (hover:hover) {
-  .tour-card:hover .tour-card__media img {
-    transform: scale(1.04);
-  }
-
-  .experience-card:hover {
-    border-color: var(--color-gold);
-  }
-}
-
-@media (max-width:760px) {
-  .hero__scrim {
-    background: linear-gradient(180deg, rgba(17, 17, 17, .35) 0%, rgba(17, 17, 17, .45) 45%, rgba(17, 17, 17, .9) 100%);
-  }
-}
-
-@media (max-width:520px) {
-  .trustbar {
-    grid-template-columns: 1fr;
-    gap: var(--sp-16);
   }
 }
 
@@ -3300,6 +3390,88 @@ body.has-inline-whatsapp .fab-whatsapp {
   .tour-card__media img,
   .experience-card {
     transition: none;
+  }
+}
+
+/* ---------- 29. DIRECCIÓN EDITORIAL PARACAS ---------- */
+:root {
+  --font-display: Georgia, "Times New Roman", serif;
+  --radius-button: 12px;
+  --color-paracas-sea: #164e5b;
+  --color-paracas-clay: #a65d42;
+}
+
+.h-app,
+.h-card,
+.h-section,
+.hero__title {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.hero__title {
+  font-size: clamp(2.35rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  max-width: 780px;
+}
+
+.h-app {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.08;
+}
+
+.h-section {
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  line-height: 1.12;
+}
+
+.h-card {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.15;
+}
+
+.btn {
+  border-radius: var(--radius-button);
+}
+
+.tour-card__badge,
+.tour-card__meta,
+.hero__badge,
+.hero__local-note {
+  border-radius: 10px;
+}
+
+.experience-card__icon {
+  border: 1px solid rgba(22, 78, 91, .26);
+  border-radius: 10px 3px 10px 3px;
+  background: transparent;
+  color: var(--color-paracas-sea);
+}
+
+.experience-card:hover .experience-card__icon,
+.experience-card:focus-within .experience-card__icon {
+  border-color: var(--color-paracas-clay);
+  color: var(--color-paracas-clay);
+}
+
+#featuredTours .tour-card:first-child {
+  border-radius: var(--radius-card);
+  border-left: 1px solid #d9d9d9;
+}
+
+#featuredTours .tour-card:first-child::before {
+  content: none;
+  display: none;
+}
+
+.local-promise__points strong {
+  border-radius: 8px 2px 8px 2px;
+  background: var(--color-paracas-clay);
+}
+
+@media (max-width: 640px) {
+  .hero__title {
+    font-size: clamp(2.15rem, 11vw, 3.1rem);
   }
 }
 
